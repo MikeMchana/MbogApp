@@ -1,0 +1,509 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Expenses - MbogApp</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+
+    <aside class="sidebar">
+
+        <h2>🥬 MbogApp</h2>
+
+
+        <nav>
+
+            <a href="/">
+                📊 Dashboard
+            </a>
+
+            <a href="/sales">
+                💰 Sales
+            </a>
+
+            <a href="/stock">
+                🥬 Stock
+            </a>
+
+            <a href="/debts">
+                💳 Debts
+            </a>
+
+            <a href="/expenses" class="active">
+                💸 Expenses
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>💸 Expenses</h1>
+
+                <p>
+                    Track money spent on running your business.
+                </p>
+
+            </div>
+
+
+            <a href="/add-expense"
+               class="sale-button">
+
+                + Add Expense
+
+            </a>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             EXPENSE SUMMARY
+             ========================================== -->
+
+        <section class="cards">
+
+
+            <!-- TOTAL EXPENSES -->
+
+            <div class="card">
+
+                <span>
+                    Total Expenses
+                </span>
+
+
+                <h2>
+
+                    KSh
+                    {{ "%.2f"|format(
+                        expenses|sum(attribute="amount")
+                    ) }}
+
+                </h2>
+
+
+                <p>
+                    💸 Total business spending
+                </p>
+
+            </div>
+
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="card">
+
+                <span>
+                    Transactions
+                </span>
+
+
+                <h2>
+
+                    {{ expenses|length }}
+
+                </h2>
+
+
+                <p>
+                    🧾 Recorded expenses
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             EXPENSE HISTORY
+             ========================================== -->
+
+        <section class="section">
+
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:15px;
+                flex-wrap:wrap;
+                margin-bottom:20px;
+            ">
+
+
+                <div>
+
+                    <h2 style="margin-bottom:5px;">
+                        Expense History
+                    </h2>
+
+
+                    <p style="
+                        margin:0;
+                        color:#6b7280;
+                        font-size:14px;
+                    ">
+
+                        View all recorded business expenses.
+
+                    </p>
+
+                </div>
+
+
+                {% if expenses %}
+
+                <span style="
+                    padding:7px 12px;
+                    border-radius:20px;
+                    background:#fff7e6;
+                    color:#a16207;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    {{ expenses|length }} expense(s)
+
+                </span>
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            {% if expenses %}
+
+
+            <div class="stock-table">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for expense in expenses %}
+
+
+                        <tr>
+
+
+                            <!-- DATE -->
+
+                            <td>
+
+                                {{ expense["date_expense"] }}
+
+                            </td>
+
+
+
+                            <!-- DESCRIPTION -->
+
+                            <td>
+
+                                <strong>
+                                    {{ expense["description"] }}
+                                </strong>
+
+                            </td>
+
+
+
+                            <!-- CATEGORY -->
+
+                            <td>
+
+
+                                {% if expense["category"] == "Transport" %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#eef7f2;
+                                        color:#1f6f4a;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        🚚 Transport
+
+                                    </span>
+
+
+                                {% elif expense["category"] == "Market Fees" %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#eef4ff;
+                                        color:#2563eb;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        🏪 Market Fees
+
+                                    </span>
+
+
+                                {% elif expense["category"] == "Packaging" %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#f5f3ff;
+                                        color:#7c3aed;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        📦 Packaging
+
+                                    </span>
+
+
+                                {% elif expense["category"] == "Rent" %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#fff7e6;
+                                        color:#a16207;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        🏠 Rent
+
+                                    </span>
+
+
+                                {% elif expense["category"] == "Electricity" %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#fef2f2;
+                                        color:#dc2626;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        💡 Electricity
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span style="
+                                        padding:5px 9px;
+                                        border-radius:15px;
+                                        background:#f3f4f6;
+                                        color:#4b5563;
+                                        font-size:12px;
+                                        font-weight:600;
+                                    ">
+
+                                        📝
+                                        {{ expense["category"] }}
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+
+                            <!-- AMOUNT -->
+
+                            <td>
+
+                                <strong>
+
+                                    KSh
+                                    {{ "%.2f"|format(
+                                        expense["amount"]
+                                    ) }}
+
+                                </strong>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- ======================================
+                 EMPTY STATE
+                 ====================================== -->
+
+            <div class="empty-state">
+
+
+                <div>
+                    💸
+                </div>
+
+
+                <h3>
+                    No expenses yet
+                </h3>
+
+
+                <p>
+                    Your business expenses will appear here.
+                </p>
+
+
+                <br>
+
+
+                <a href="/add-expense"
+                   class="sale-button">
+
+                    + Add First Expense
+
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             EXPENSE MANAGEMENT
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>
+                💡 Expense Management
+            </h2>
+
+
+            <p style="
+                color:#6b7280;
+                font-size:14px;
+                line-height:1.6;
+                margin-bottom:18px;
+            ">
+
+                Recording every business expense helps
+                MbogApp calculate your actual net profit.
+                Keep your expense records up to date.
+
+            </p>
+
+
+            <a href="/add-expense"
+               class="sale-button">
+
+                + Record New Expense
+
+            </a>
+
+
+        </section>
+
+
+
+    </main>
+
+
+</body>
+
+</html>
+```

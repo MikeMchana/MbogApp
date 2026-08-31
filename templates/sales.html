@@ -1,0 +1,644 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sales - MbogApp</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+
+    <aside class="sidebar">
+
+        <h2>🥬 MbogApp</h2>
+
+
+        <nav>
+
+            <a href="/">
+                📊 Dashboard
+            </a>
+
+            <a href="/sales" class="active">
+                💰 Sales
+            </a>
+
+            <a href="/stock">
+                🥬 Stock
+            </a>
+
+            <a href="/debts">
+                💳 Debts
+            </a>
+
+            <a href="/expenses">
+                💸 Expenses
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>💰 Sales</h1>
+
+                <p>
+                    View and manage your sales transactions.
+                </p>
+
+            </div>
+
+
+            <a href="/record-sale"
+               class="sale-button">
+
+                + Record Sale
+
+            </a>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             SEARCH & FILTER
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>🔎 Search & Filter</h2>
+
+
+            <p style="
+                color:#6b7280;
+                font-size:14px;
+                margin-bottom:22px;
+            ">
+
+                Search your sales history by product,
+                customer, payment method or date.
+
+            </p>
+
+
+            <form method="GET"
+                  action="/sales">
+
+
+                <!-- SEARCH -->
+
+                <div>
+
+                    <label for="search">
+                        Product or Customer
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="e.g. Tomatoes or Mary"
+                    >
+
+                </div>
+
+
+                <br>
+
+
+                <!-- PAYMENT -->
+
+                <div>
+
+                    <label for="payment_method">
+                        Payment Method
+                    </label>
+
+
+                    <select
+                        id="payment_method"
+                        name="payment_method"
+                    >
+
+                        <option value="">
+                            All Payments
+                        </option>
+
+
+                        <option
+                            value="Cash"
+                            {% if payment_method == "Cash" %}
+                            selected
+                            {% endif %}
+                        >
+
+                            💵 Cash
+
+                        </option>
+
+
+                        <option
+                            value="Credit"
+                            {% if payment_method == "Credit" %}
+                            selected
+                            {% endif %}
+                        >
+
+                            💳 Credit
+
+                        </option>
+
+
+                    </select>
+
+                </div>
+
+
+                <br>
+
+
+                <!-- DATE -->
+
+                <div>
+
+                    <label for="sale_date">
+                        Sale Date
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="sale_date"
+                        name="sale_date"
+                        value="{{ sale_date }}"
+                    >
+
+                </div>
+
+
+                <!-- FILTER BUTTONS -->
+
+                <div style="
+                    display:flex;
+                    gap:12px;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    margin-top:22px;
+                ">
+
+
+                    <button type="submit">
+
+                        🔎 Apply Filters
+
+                    </button>
+
+
+                    <a href="/sales"
+                       style="
+                           display:inline-block;
+                           padding:11px 18px;
+                           border:1px solid #d1d5db;
+                           border-radius:8px;
+                           color:#374151;
+                           text-decoration:none;
+                           font-size:14px;
+                           font-weight:600;
+                           background:white;
+                       ">
+
+                        Reset
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             SALES SUMMARY
+             ========================================== -->
+
+        <section class="cards">
+
+
+            <!-- TOTAL SALES -->
+
+            <div class="card">
+
+                <span>
+                    Total Sales
+                </span>
+
+
+                <h2>
+                    KSh {{ "%.2f"|format(total_sales) }}
+                </h2>
+
+
+                <p>
+                    💰 Revenue from filtered results
+                </p>
+
+            </div>
+
+
+
+            <!-- PROFIT -->
+
+            <div class="card">
+
+                <span>
+                    Total Profit
+                </span>
+
+
+                <h2>
+                    KSh {{ "%.2f"|format(total_profit) }}
+                </h2>
+
+
+                <p>
+                    📈 Profit from filtered results
+                </p>
+
+            </div>
+
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="card">
+
+                <span>
+                    Transactions
+                </span>
+
+
+                <h2>
+                    {{ total_transactions }}
+                </h2>
+
+
+                <p>
+                    🧾 Number of sales
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             SALES HISTORY
+             ========================================== -->
+
+        <section class="section">
+
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:15px;
+                margin-bottom:20px;
+                flex-wrap:wrap;
+            ">
+
+
+                <div>
+
+                    <h2 style="margin-bottom:5px;">
+                        Sales History
+                    </h2>
+
+                    <p style="
+                        margin:0;
+                        color:#6b7280;
+                        font-size:14px;
+                    ">
+
+                        Your recorded transactions.
+
+                    </p>
+
+                </div>
+
+
+                {% if sales %}
+
+                <span style="
+                    padding:7px 12px;
+                    border-radius:20px;
+                    background:#eef7f2;
+                    color:#1f6f4a;
+                    font-size:13px;
+                    font-weight:600;
+                ">
+
+                    {{ total_transactions }} transaction(s)
+
+                </span>
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            {% if sales %}
+
+
+            <div class="stock-table">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Quantity
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Profit
+                            </th>
+
+                            <th>
+                                Payment
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for sale in sales %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                {{ sale["date_sold"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ sale["product_name"] }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ sale["quantity"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    KSh
+                                    {{ "%.2f"|format(
+                                        sale["total_amount"]
+                                    ) }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                <span style="
+                                    color:#1f6f4a;
+                                    font-weight:600;
+                                ">
+
+                                    KSh
+                                    {{ "%.2f"|format(
+                                        sale["profit"]
+                                    ) }}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if sale["payment_method"] == "Cash" %}
+
+                                <span style="
+                                    padding:5px 9px;
+                                    border-radius:15px;
+                                    background:#eef7f2;
+                                    color:#1f6f4a;
+                                    font-size:12px;
+                                    font-weight:600;
+                                ">
+
+                                    💵 Cash
+
+                                </span>
+
+
+                                {% else %}
+
+                                <span style="
+                                    padding:5px 9px;
+                                    border-radius:15px;
+                                    background:#fff7e6;
+                                    color:#a16207;
+                                    font-size:12px;
+                                    font-weight:600;
+                                ">
+
+                                    💳 Credit
+
+                                </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+                                {{ sale["customer_name"] or "-" }}
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div>
+                    💰
+                </div>
+
+
+                <h3>
+                    No sales found
+                </h3>
+
+
+                <p>
+                    No sales match your current filters.
+                </p>
+
+
+                <br>
+
+
+                <a href="/record-sale"
+                   class="sale-button">
+
+                    + Record Your First Sale
+
+                </a>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             QUICK ACTION
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>💡 Sales Management</h2>
+
+
+            <p style="
+                color:#6b7280;
+                font-size:14px;
+                margin-bottom:18px;
+            ">
+
+                Need to record another transaction?
+
+            </p>
+
+
+            <a href="/record-sale"
+               class="sale-button">
+
+                + Record New Sale
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>
+```

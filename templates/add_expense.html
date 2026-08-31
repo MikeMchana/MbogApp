@@ -1,0 +1,333 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Expense - MbogApp</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+
+    <aside class="sidebar">
+
+        <h2>🥬 MbogApp</h2>
+
+
+        <nav>
+
+            <a href="/">
+                📊 Dashboard
+            </a>
+
+            <a href="/sales">
+                💰 Sales
+            </a>
+
+            <a href="/stock">
+                🥬 Stock
+            </a>
+
+            <a href="/debts">
+                💳 Debts
+            </a>
+
+            <a href="/expenses" class="active">
+                💸 Expenses
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>💸 Add Expense</h1>
+
+                <p>
+                    Record a business expense.
+                </p>
+
+            </div>
+
+
+            <a href="/expenses"
+               class="sale-button">
+
+                ← Back to Expenses
+
+            </a>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             FORM
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>Expense Information</h2>
+
+
+            <p style="
+                color:#6b7280;
+                font-size:14px;
+                margin-bottom:25px;
+            ">
+
+                Record money spent on running your business.
+                Keeping expenses accurate helps MbogApp calculate
+                your actual net profit.
+
+            </p>
+
+
+            <form method="POST">
+
+
+                <!-- ==================================
+                     DESCRIPTION
+                     ================================== -->
+
+                <div>
+
+                    <label for="description">
+                        Description
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        placeholder="e.g. Transport to Kongowea Market"
+                        required
+                    >
+
+
+                    <small style="
+                        display:block;
+                        color:#6b7280;
+                        margin-top:6px;
+                    ">
+
+                        Briefly describe what the money was spent on.
+
+                    </small>
+
+                </div>
+
+
+                <br><br>
+
+
+                <!-- ==================================
+                     CATEGORY
+                     ================================== -->
+
+                <div>
+
+                    <label for="category">
+                        Category
+                    </label>
+
+
+                    <select
+                        id="category"
+                        name="category"
+                        required
+                    >
+
+                        <option value="">
+                            Select expense category
+                        </option>
+
+
+                        <option value="Transport">
+                            🚚 Transport
+                        </option>
+
+
+                        <option value="Market Fees">
+                            🏪 Market Fees
+                        </option>
+
+
+                        <option value="Packaging">
+                            📦 Packaging
+                        </option>
+
+
+                        <option value="Rent">
+                            🏠 Rent
+                        </option>
+
+
+                        <option value="Electricity">
+                            💡 Electricity
+                        </option>
+
+
+                        <option value="Other">
+                            📝 Other
+                        </option>
+
+
+                    </select>
+
+                </div>
+
+
+                <br><br>
+
+
+                <!-- ==================================
+                     AMOUNT
+                     ================================== -->
+
+                <div>
+
+                    <label for="amount">
+                        Amount (KSh)
+                    </label>
+
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        step="0.01"
+                        min="0.01"
+                        placeholder="e.g. 200"
+                        required
+                    >
+
+
+                    <small style="
+                        display:block;
+                        color:#6b7280;
+                        margin-top:6px;
+                    ">
+
+                        Enter the amount you spent.
+
+                    </small>
+
+                </div>
+
+
+                <!-- ==================================
+                     ACTION BUTTONS
+                     ================================== -->
+
+                <div style="
+                    display:flex;
+                    gap:12px;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    margin-top:30px;
+                ">
+
+
+                    <button type="submit">
+
+                        💸 Save Expense
+
+                    </button>
+
+
+                    <a href="/expenses"
+                       style="
+                           display:inline-block;
+                           padding:11px 18px;
+                           border:1px solid #d1d5db;
+                           border-radius:8px;
+                           color:#374151;
+                           text-decoration:none;
+                           font-size:14px;
+                           font-weight:600;
+                           background:white;
+                       ">
+
+                        Cancel
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             TIP
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>💡 Expense Management Tip</h2>
+
+
+            <p style="
+                color:#6b7280;
+                font-size:14px;
+            ">
+
+                Record every business expense, even small ones.
+                MbogApp uses your expenses when calculating
+                your net profit.
+
+            </p>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>
+```

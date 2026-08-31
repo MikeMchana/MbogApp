@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - MbogApp</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         SIDEBAR
+         ========================================== -->
+
+    <aside class="sidebar">
+
+        <h2>🥬 MbogApp</h2>
+
+
+        <nav>
+
+            <a href="/" class="active">
+                📊 Dashboard
+            </a>
+
+            <a href="/sales">
+                💰 Sales
+            </a>
+
+            <a href="/stock">
+                🥬 Stock
+            </a>
+
+            <a href="/debts">
+                💳 Debts
+            </a>
+
+            <a href="/expenses">
+                💸 Expenses
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+         ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>Good morning 👋</h1>
+
+                <p>
+                    Here's how your business is doing today.
+                </p>
+
+            </div>
+
+
+            <a href="/record-sale"
+               class="sale-button">
+
+                + Record Sale
+
+            </a>
+
+        </header>
+
+
+
+        <!-- ==========================================
+             SUMMARY CARDS
+             ========================================== -->
+
+        <section class="cards">
+
+
+            <!-- SALES -->
+
+            <div class="card">
+
+                <span>Today's Sales</span>
+
+                <h2>
+                    KSh {{ "%.2f"|format(today_sales) }}
+                </h2>
+
+                <p>
+                    💰 Total sales today
+                </p>
+
+            </div>
+
+
+            <!-- PROFIT -->
+
+            <div class="card">
+
+                <span>Today's Profit</span>
+
+                <h2>
+                    KSh {{ "%.2f"|format(today_profit) }}
+                </h2>
+
+                <p>
+                    📈 Estimated profit today
+                </p>
+
+            </div>
+
+
+            <!-- STOCK -->
+
+            <div class="card">
+
+                <span>Stock Value</span>
+
+                <h2>
+                    KSh {{ "%.2f"|format(stock_value) }}
+                </h2>
+
+                <p>
+                    🥬 Current inventory value
+                </p>
+
+            </div>
+
+
+            <!-- DEBT -->
+
+            <div class="card">
+
+                <span>Customer Debt</span>
+
+                <h2>
+                    KSh {{ "%.2f"|format(total_debt) }}
+                </h2>
+
+                <p>
+                    💳 Money owed to you
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             QUICK ACTIONS
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>Quick Actions</h2>
+
+
+            <div class="quick-actions">
+
+
+                <a href="/record-sale"
+                   style="text-decoration:none;">
+
+                    <button type="button">
+
+                        💰
+
+                        <strong>
+                            Record Sale
+                        </strong>
+
+                        <small>
+                            Add a new sale
+                        </small>
+
+                    </button>
+
+                </a>
+
+
+
+                <a href="/add-stock"
+                   style="text-decoration:none;">
+
+                    <button type="button">
+
+                        🥬
+
+                        <strong>
+                            Add Stock
+                        </strong>
+
+                        <small>
+                            Record new stock
+                        </small>
+
+                    </button>
+
+                </a>
+
+
+
+                <a href="/add-debt"
+                   style="text-decoration:none;">
+
+                    <button type="button">
+
+                        💳
+
+                        <strong>
+                            Add Debt
+                        </strong>
+
+                        <small>
+                            Record customer credit
+                        </small>
+
+                    </button>
+
+                </a>
+
+
+
+                <a href="/add-expense"
+                   style="text-decoration:none;">
+
+                    <button type="button">
+
+                        💸
+
+                        <strong>
+                            Add Expense
+                        </strong>
+
+                        <small>
+                            Record business expense
+                        </small>
+
+                    </button>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             LOW STOCK ALERTS
+             ========================================== -->
+
+        <section class="section">
+
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:20px;
+            ">
+
+                <h2 style="margin-bottom:0;">
+                    ⚠️ Low Stock Alerts
+                </h2>
+
+
+                <a href="/stock"
+                   style="
+                       color:#1f6f4a;
+                       text-decoration:none;
+                       font-weight:600;
+                   ">
+
+                    View Stock →
+
+                </a>
+
+            </div>
+
+
+            {% if low_stock %}
+
+
+            <div class="stock-table">
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Quantity Remaining
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for product in low_stock %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ product["product_name"] }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ product["quantity"] }}
+                                {{ product["unit"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                ⚠️ Low Stock
+
+                            </td>
+
+
+                            <td>
+
+                                <a href="/edit-stock/{{ product['id'] }}">
+
+                                    Restock →
+
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="empty-state"
+                 style="padding:35px 20px;">
+
+                <div>
+                    ✅
+                </div>
+
+                <h3>
+                    Stock levels look good
+                </h3>
+
+                <p>
+                    You currently have no products
+                    below the low-stock threshold.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             BUSINESS SNAPSHOT
+             ========================================== -->
+
+        <section class="section">
+
+
+            <h2>Business Snapshot</h2>
+
+
+            <div class="cards"
+                 style="margin-bottom:0;">
+
+
+                <div class="card">
+
+                    <span>
+                        Inventory
+                    </span>
+
+                    <h2>
+                        KSh {{ "%.2f"|format(stock_value) }}
+                    </h2>
+
+                    <p>
+                        Current stock investment
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <span>
+                        Customer Credit
+                    </span>
+
+                    <h2>
+                        KSh {{ "%.2f"|format(total_debt) }}
+                    </h2>
+
+                    <p>
+                        Outstanding customer balances
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <span>
+                        Today's Revenue
+                    </span>
+
+                    <h2>
+                        KSh {{ "%.2f"|format(today_sales) }}
+                    </h2>
+
+                    <p>
+                        Revenue generated today
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==========================================
+             RECENT ACTIVITY
+             ========================================== -->
+
+        <section class="section">
+
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:20px;
+            ">
+
+                <h2 style="margin-bottom:0;">
+                    Recent Activity
+                </h2>
+
+
+                <a href="/reports"
+                   style="
+                       color:#1f6f4a;
+                       text-decoration:none;
+                       font-weight:600;
+                   ">
+
+                    View Reports →
+
+                </a>
+
+            </div>
+
+
+            <div class="empty-state"
+                 style="padding:35px 20px;">
+
+                <div>
+                    📋
+                </div>
+
+                <h3>
+                    Your business activity
+                </h3>
+
+                <p>
+                    Sales, stock, expenses and debt
+                    activity can be viewed from their
+                    respective sections.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

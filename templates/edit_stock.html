@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Stock - MbogApp</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <aside class="sidebar">
+
+        <h2>🥬 MbogApp</h2>
+
+        <nav>
+
+            <a href="/">
+                📊 Dashboard
+            </a>
+
+            <a href="/sales">
+                💰 Sales
+            </a>
+
+            <a href="/stock" class="active">
+                🥬 Stock
+            </a>
+
+            <a href="/debts">
+                💳 Debts
+            </a>
+
+            <a href="/expenses">
+                💸 Expenses
+            </a>
+
+            <a href="/reports">
+                📊 Reports
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main-content">
+
+
+        <header>
+
+            <div>
+
+                <h1>Edit Stock</h1>
+
+                <p>
+                    Update your product information.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <section class="section">
+
+
+            <form method="POST">
+
+
+                <label for="product_name">
+                    Product Name
+                </label>
+
+                <input
+                    type="text"
+                    id="product_name"
+                    name="product_name"
+                    value="{{ stock['product_name'] }}"
+                    required
+                >
+
+
+                <br><br>
+
+
+                <label for="category">
+                    Category
+                </label>
+
+                <select
+                    id="category"
+                    name="category"
+                    required
+                >
+
+                    <option value="Vegetables"
+                        {% if stock["category"] == "Vegetables" %}
+                        selected
+                        {% endif %}
+                    >
+                        Vegetables
+                    </option>
+
+                    <option value="Fruits"
+                        {% if stock["category"] == "Fruits" %}
+                        selected
+                        {% endif %}
+                    >
+                        Fruits
+                    </option>
+
+                    <option value="Other"
+                        {% if stock["category"] == "Other" %}
+                        selected
+                        {% endif %}
+                    >
+                        Other
+                    </option>
+
+                </select>
+
+
+                <br><br>
+
+
+                <label for="quantity">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    step="0.01"
+                    min="0"
+                    value="{{ stock['quantity'] }}"
+                    required
+                >
+
+
+                <br><br>
+
+
+                <label for="unit">
+                    Unit
+                </label>
+
+                <select
+                    id="unit"
+                    name="unit"
+                    required
+                >
+
+                    <option value="kg"
+                        {% if stock["unit"] == "kg" %}
+                        selected
+                        {% endif %}
+                    >
+                        Kilograms (kg)
+                    </option>
+
+                    <option value="pieces"
+                        {% if stock["unit"] == "pieces" %}
+                        selected
+                        {% endif %}
+                    >
+                        Pieces
+                    </option>
+
+                    <option value="bunches"
+                        {% if stock["unit"] == "bunches" %}
+                        selected
+                        {% endif %}
+                    >
+                        Bunches
+                    </option>
+
+                    <option value="bags"
+                        {% if stock["unit"] == "bags" %}
+                        selected
+                        {% endif %}
+                    >
+                        Bags
+                    </option>
+
+                </select>
+
+
+                <br><br>
+
+
+                <label for="buying_price">
+                    Buying Price
+                </label>
+
+                <input
+                    type="number"
+                    id="buying_price"
+                    name="buying_price"
+                    step="0.01"
+                    min="0"
+                    value="{{ stock['buying_price'] }}"
+                    required
+                >
+
+
+                <br><br>
+
+
+                <label for="selling_price">
+                    Selling Price
+                </label>
+
+                <input
+                    type="number"
+                    id="selling_price"
+                    name="selling_price"
+                    step="0.01"
+                    min="0"
+                    value="{{ stock['selling_price'] }}"
+                    required
+                >
+
+
+                <br><br>
+
+
+                <button type="submit">
+                    💾 Save Changes
+                </button>
+
+
+                <a href="/stock">
+                    Cancel
+                </a>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>
